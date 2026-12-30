@@ -1,0 +1,48 @@
+<section id="releases" class="section">
+      <div class="container">
+        <div class="section-head-split reveal">
+          <div>
+            <div class="eyebrow"><span class="eyebrow__num">04</span> Releases &amp; Albums</div>
+            <h2 class="display-title">Selected <em>discography.</em></h2>
+            <p class="lead">
+              Official singles, Bollywood &amp; Punjabi remixes, and Bollygram editions sourced from DJ RINK's reference listings. Missing cover art is marked as a placeholder.
+            </p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter releases by category">
+            <button type="button" class="filter-btn" data-filter="all" (click)="filter = 'all'" [class.is-active]="filter === 'all'" [attr.aria-selected]="filter === 'all'" role="tab">All (12)</button>
+            <button type="button" class="filter-btn" data-filter="remix" (click)="filter = 'remix'" [class.is-active]="filter === 'remix'" [attr.aria-selected]="filter === 'remix'" role="tab">Remixes (8)</button>
+            <button type="button" class="filter-btn" data-filter="single" (click)="filter = 'single'" [class.is-active]="filter === 'single'" [attr.aria-selected]="filter === 'single'" role="tab">Singles (2)</button>
+            <button type="button" class="filter-btn" data-filter="bollygram" (click)="filter = 'bollygram'" [class.is-active]="filter === 'bollygram'" [attr.aria-selected]="filter === 'bollygram'" role="tab">Bollygram (2)</button>
+          </div>
+        </div>
+
+        <div class="releases-grid reveal" id="releases-grid">
+@for (t of items; track t.id) {
+  <article class="release-card">
+    <div class="release-sleeve" [attr.data-cat]="t.cat">
+      <img class="release-sleeve__art" [src]="t.artwork" [alt]="'Music cover artwork for ' + t.title" loading="lazy" />
+      <div class="release-sleeve__top">
+        <span class="badge" [class.badge--accent2]="t.cat === 'single'">{{ t.cat }}</span>
+        <span class="placeholder-tag">Cover Art</span>
+      </div>
+      <div class="release-sleeve__body">
+        <div class="release-sleeve__cat">{{ t.bpm }} BPM · {{ t.key }}</div>
+        <h3 class="release-sleeve__title">{{ t.title }}</h3>
+      </div>
+    </div>
+    <div class="release-meta">
+      <div>
+        <div class="release-meta__artist">{{ t.artist }}</div>
+        <div class="release-meta__stats">Demo Synth Ready</div>
+      </div>
+      <div class="release-actions">
+        <button type="button" class="deck-load deck-load--1" (click)="load(t, 1)">Deck 1</button>
+        <button type="button" class="deck-load deck-load--2" (click)="load(t, 2)">Deck 2</button>
+        <a class="release-ext" [href]="t.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Open ' + t.title + ' external link'">↗</a>
+      </div>
+    </div>
+  </article>
+}
+</div>
+      </div>
+    </section>

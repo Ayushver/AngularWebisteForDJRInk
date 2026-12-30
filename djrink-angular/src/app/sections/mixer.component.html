@@ -1,0 +1,157 @@
+<section id="mixer" class="section section--alt">
+      <div class="container">
+        <div class="mixer-head reveal">
+          <div>
+            <div class="eyebrow"><span class="eyebrow__num">03</span> Interactive Mixer</div>
+            <h2 class="display-title">Step up to <em>the decks.</em></h2>
+            <p class="lead">
+              Two decks powered by Web Audio with real 3-band EQ, equal-power crossfader, cue reset, animated waveforms, and live audio-reactive metering.
+            </p>
+          </div>
+          <div class="mixer-status-row">
+            <span class="badge badge--accent2">Demo Audio · Replaceable</span>
+            <button type="button" class="btn btn--ghost btn--sm" id="mixer-stop-all">Stop All</button>
+          </div>
+        </div>
+
+        <div class="mixer-shell reveal" aria-label="Interactive two-deck DJ mixer">
+
+          <div class="deck deck--1" data-deck="1">
+            <div class="deck__top">
+              <span class="deck__id">Deck 1</span>
+              <span class="deck__bpm" id="d1-meta">126 BPM · 6A</span>
+            </div>
+
+            <div class="deck__track-row">
+              <select class="deck__select" id="d1-select" aria-label="Select track for Deck 1"></select>
+              <label class="deck__file-btn" title="Load a local MP3/WAV/OGG file onto Deck 1">
+                Load File
+                <input type="file" accept="audio/*" id="d1-file" aria-label="Load local audio file to Deck 1" />
+              </label>
+            </div>
+
+            <div class="deck__wave-wrap">
+              <canvas class="deck__wave" id="d1-wave" width="420" height="68" aria-label="Deck 1 animated waveform"></canvas>
+              <div class="deck__wave-meta">
+                <span id="d1-source-label">Demo Audio</span>
+                <span id="d1-time">00:00</span>
+              </div>
+            </div>
+
+            <div class="deck__transport">
+              <div class="deck__platter" id="d1-platter" aria-hidden="true">
+                <span class="deck__platter-marker"></span>
+                <span class="deck__platter-core"></span>
+              </div>
+              <div class="deck__btns">
+                <button type="button" class="ctrl-btn" id="d1-cue" aria-label="Cue Deck 1 to start">Cue</button>
+                <button type="button" class="ctrl-btn ctrl-btn--play" id="d1-play" aria-label="Play or pause Deck 1">▶ Play</button>
+              </div>
+            </div>
+
+            <div class="deck__controls-grid">
+              <div class="fader-control">
+                <div class="fader-control__head"><label for="d1-vol">Vol</label><span class="fader-control__val" id="d1-vol-val">85%</span></div>
+                <input class="mixer-range" type="range" id="d1-vol" min="0" max="1" step="0.01" value="0.85" />
+              </div>
+              <div class="fader-control">
+                <div class="fader-control__head"><label for="d1-low">Low</label><span class="fader-control__val" id="d1-low-val">0 dB</span></div>
+                <input class="mixer-range" type="range" id="d1-low" min="-18" max="6" step="0.5" value="0" title="Double-click to reset to 0 dB" />
+              </div>
+              <div class="fader-control">
+                <div class="fader-control__head"><label for="d1-mid">Mid</label><span class="fader-control__val" id="d1-mid-val">0 dB</span></div>
+                <input class="mixer-range" type="range" id="d1-mid" min="-18" max="6" step="0.5" value="0" title="Double-click to reset to 0 dB" />
+              </div>
+              <div class="fader-control">
+                <div class="fader-control__head"><label for="d1-hi">High</label><span class="fader-control__val" id="d1-hi-val">0 dB</span></div>
+                <input class="mixer-range" type="range" id="d1-hi" min="-18" max="6" step="0.5" value="0" title="Double-click to reset to 0 dB" />
+              </div>
+            </div>
+          </div>
+
+          <div class="mixer-center">
+            <div class="mixer-center__head">
+              <span>Master Level</span>
+              <span id="master-state" style="color:var(--accent-text)">Idle</span>
+            </div>
+
+            <div class="vu-wrap" aria-hidden="true">
+              <div class="vu-channel" id="vu-left"></div>
+              <div class="vu-channel" id="vu-right"></div>
+            </div>
+
+            <div class="xfade-box">
+              <div class="xfade-box__labels">
+                <span>Deck 1</span>
+                <strong>Crossfader</strong>
+                <span>Deck 2</span>
+              </div>
+              <input class="mixer-range mixer-range--xfade" type="range" id="crossfader" min="0" max="1" step="0.01" value="0.5" aria-label="Crossfader between Deck 1 and Deck 2" />
+              <div class="xfade-box__labels" style="margin-top:0.2rem;margin-bottom:0;">
+                <span id="xfade-l">100%</span>
+                <span class="mono" style="font-size:0.58rem;">Double-click resets</span>
+                <span id="xfade-r">100%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="deck deck--2" data-deck="2">
+            <div class="deck__top">
+              <span class="deck__id">Deck 2</span>
+              <span class="deck__bpm" id="d2-meta">124 BPM · 5A</span>
+            </div>
+
+            <div class="deck__track-row">
+              <select class="deck__select" id="d2-select" aria-label="Select track for Deck 2"></select>
+              <label class="deck__file-btn" title="Load a local MP3/WAV/OGG file onto Deck 2">
+                Load File
+                <input type="file" accept="audio/*" id="d2-file" aria-label="Load local audio file to Deck 2" />
+              </label>
+            </div>
+
+            <div class="deck__wave-wrap">
+              <canvas class="deck__wave" id="d2-wave" width="420" height="68" aria-label="Deck 2 animated waveform"></canvas>
+              <div class="deck__wave-meta">
+                <span id="d2-source-label">Demo Audio</span>
+                <span id="d2-time">00:00</span>
+              </div>
+            </div>
+
+            <div class="deck__transport">
+              <div class="deck__platter" id="d2-platter" aria-hidden="true">
+                <span class="deck__platter-marker"></span>
+                <span class="deck__platter-core"></span>
+              </div>
+              <div class="deck__btns">
+                <button type="button" class="ctrl-btn" id="d2-cue" aria-label="Cue Deck 2 to start">Cue</button>
+                <button type="button" class="ctrl-btn ctrl-btn--play" id="d2-play" aria-label="Play or pause Deck 2">▶ Play</button>
+              </div>
+            </div>
+
+            <div class="deck__controls-grid">
+              <div class="fader-control">
+                <div class="fader-control__head"><label for="d2-vol">Vol</label><span class="fader-control__val" id="d2-vol-val">85%</span></div>
+                <input class="mixer-range" type="range" id="d2-vol" min="0" max="1" step="0.01" value="0.85" />
+              </div>
+              <div class="fader-control">
+                <div class="fader-control__head"><label for="d2-low">Low</label><span class="fader-control__val" id="d2-low-val">0 dB</span></div>
+                <input class="mixer-range" type="range" id="d2-low" min="-18" max="6" step="0.5" value="0" title="Double-click to reset to 0 dB" />
+              </div>
+              <div class="fader-control">
+                <div class="fader-control__head"><label for="d2-mid">Mid</label><span class="fader-control__val" id="d2-mid-val">0 dB</span></div>
+                <input class="mixer-range" type="range" id="d2-mid" min="-18" max="6" step="0.5" value="0" title="Double-click to reset to 0 dB" />
+              </div>
+              <div class="fader-control">
+                <div class="fader-control__head"><label for="d2-hi">High</label><span class="fader-control__val" id="d2-hi-val">0 dB</span></div>
+                <input class="mixer-range" type="range" id="d2-hi" min="-18" max="6" step="0.5" value="0" title="Double-click to reset to 0 dB" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mixer-note">
+          <span>Synthesized demo grooves play immediately with zero missing files. Use <strong>Load File</strong> on either deck to preview real MP3/WAV tracks.</span>
+          <span>Developer swap point: set <code>audioUrl</code> inside <code>TRACK_CATALOG</code></span>
+        </div>
+      </div>
+    </section>

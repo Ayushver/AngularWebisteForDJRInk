@@ -1,0 +1,88 @@
+<section id="booking" class="section section--alt">
+      <div class="container">
+        <div class="section-head-split reveal">
+          <div>
+            <div class="eyebrow"><span class="eyebrow__num">07</span> Booking</div>
+            <h2 class="display-title">Book <em>DJ RINK.</em></h2>
+            <p class="lead">
+              Clubs, festivals, luxury weddings, corporate events, and international tours. Fill in the brief below to generate a clean, copyable inquiry — no backend submission required.
+            </p>
+          </div>
+        </div>
+
+        <div class="booking-grid">
+          <form class="booking-form reveal" id="booking-form" novalidate>
+            <div class="form-row">
+              <div class="field" id="field-name">
+                <label for="bk-name">Name <span>*</span></label>
+                <input id="bk-name" name="name" type="text" required placeholder="Promoter or planner name" autocomplete="name" />
+                <span class="field__error">Please enter your name.</span>
+              </div>
+              <div class="field" id="field-venue">
+                <label for="bk-venue">Venue / Organization <span>*</span></label>
+                <input id="bk-venue" name="venue" type="text" required placeholder="Club, festival, hotel, or brand" />
+                <span class="field__error">Please enter a venue or promoter name.</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field" id="field-city">
+                <label for="bk-city">City <span>*</span></label>
+                <input id="bk-city" name="city" type="text" required placeholder="Mumbai, Delhi, Dubai, Kolkata..." />
+                <span class="field__error">Please enter the event city.</span>
+              </div>
+              <div class="field" id="field-date">
+                <label for="bk-date">Event Date <span>*</span></label>
+                <input id="bk-date" name="date" type="date" required />
+                <span class="field__error">Please select an event date.</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field" id="field-type">
+                <label for="bk-type">Event Type <span>*</span></label>
+                <select id="bk-type" name="eventType" required>
+                  <option value="Club Night">Club Night</option>
+                  <option value="Festival">Festival</option>
+                  <option value="Wedding / Sangeet">Wedding / Sangeet</option>
+                  <option value="Corporate / Brand Event">Corporate / Brand Event</option>
+                  <option value="International Tour">International Tour</option>
+                </select>
+                <span class="field__error">Please choose an event type.</span>
+              </div>
+              <div class="field" id="field-length">
+                <label for="bk-length">Set Length</label>
+                <select id="bk-length" name="setLength">
+                  <option value="60 min">60 min</option>
+                  <option value="90 min" selected>90 min</option>
+                  <option value="120 min">120 min</option>
+                  <option value="Extended (3+ hrs)">Extended (3+ hrs)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field" id="field-budget">
+                <label for="bk-budget">Budget (Optional)</label>
+                <input id="bk-budget" name="budget" type="text" placeholder="Estimated range (INR / USD)" />
+              </div>
+              <div class="field" id="field-phone">
+                <label for="bk-phone">Phone / WhatsApp <span>*</span></label>
+                <input id="bk-phone" name="phone" type="tel" required placeholder="+91 98XXX XXXXX" autocomplete="tel" />
+                <span class="field__error">Please provide a valid phone number (min 7 digits).</span>
+              </div>
+            </div>
+
+            <div class="field" id="field-notes">
+              <label for="bk-notes">Notes (Optional)</label>
+              <textarea id="bk-notes" name="notes" placeholder="Genre preferences, lineup timings, sound system, or venue capacity..."></textarea>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;padding-top:0.35rem;">
+              <button type="submit" class="btn btn--primary">Generate Booking Brief →</button>
+              <button type="reset" class="btn btn--ghost" id="bk-reset">Clear Form</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>

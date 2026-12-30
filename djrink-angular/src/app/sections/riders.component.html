@@ -1,0 +1,38 @@
+<section id="riders" class="section">
+      <div class="container riders-layout">
+        <div class="reveal">
+          <div class="eyebrow"><span class="eyebrow__num">06</span> Riders &amp; Press Kit</div>
+          <h2 class="display-title">What the night <em>needs.</em></h2>
+          <p class="lead">
+            Standard technical, travel, backstage, and hospitality expectations for domestic and international bookings. Expand each panel to review requirements.
+          </p>
+
+          <div class="press-box">
+            <h3 class="press-box__title">Press Kit Availability</h3>
+            <p>
+              No downloadable press-kit files are attached in this prototype. High-resolution press photos, vector logo, verified biography, and signed rider documents can be requested directly via the booking brief or <strong>&#64;djrinkindia</strong>.
+            </p>
+            <a href="#booking" class="btn btn--ghost btn--sm">Request Press Kit →</a>
+          </div>
+        </div>
+
+        <div class="accordion reveal" id="riders-accordion">
+@for (r of riders; track r.num; let i = $index) {
+  <div class="acc-item">
+    <button type="button" class="acc-trigger" [id]="'rider-trigger-' + i" [attr.aria-expanded]="open[i]" [attr.aria-controls]="'rider-panel-' + i" (click)="open[i] = !open[i]">
+      <span class="acc-num">{{ r.num }}</span>
+      <span><span class="acc-title">{{ r.title }}</span><span class="acc-sub">{{ r.sub }}</span></span>
+      <span class="acc-icon" aria-hidden="true">+</span>
+    </button>
+    <div class="acc-panel" [class.is-open]="open[i]" [id]="'rider-panel-' + i" role="region" [attr.aria-labelledby]="'rider-trigger-' + i">
+      <div class="acc-panel__inner"><div class="acc-specs">
+        @for (it of r.items; track it.label) {
+          <div class="spec-card"><div class="spec-card__label">{{ it.label }}</div><div class="spec-card__detail">{{ it.detail }}</div></div>
+        }
+      </div></div>
+    </div>
+  </div>
+}
+</div>
+      </div>
+    </section>

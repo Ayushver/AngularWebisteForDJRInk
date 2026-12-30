@@ -1,0 +1,56 @@
+<section id="shows" class="section section--alt">
+      <div class="container">
+        <div class="section-head-split reveal">
+          <div>
+            <div class="eyebrow"><span class="eyebrow__num">05</span> Shows &amp; Tours</div>
+            <h2 class="display-title">Live.</h2>
+            <p class="lead">
+              Club nights, festival mainstages, and tour stops drawn from reference materials. Confirm final schedule and availability through booking.
+            </p>
+          </div>
+          <a href="#booking" class="btn btn--ghost">Request Tour Date</a>
+        </div>
+
+        <div class="shows-layout">
+          <article class="flyer-card reveal">
+            <div class="flyer-card__media">
+              <img id="flyer-img" alt="Girl Power event flyer featuring DJ RINK at Roycee Kolkata, Hyatt Regency" />
+            </div>
+            <div class="flyer-card__caption">
+              <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;">
+                <span class="badge">Reference Flyer</span>
+                <span class="badge badge--neutral">Sample Date</span>
+              </div>
+              <h3 class="flyer-card__title">Girl Power — Roycee Kolkata</h3>
+              <p class="flyer-card__meta">
+                Hyatt Regency, Kolkata · Flyer lists 21.11.26 (Sat, 10 PM onwards)<br />
+                Lineup on flyer: Ritika (12:30–2:30 AM) // DJ RINK (2:30 AM till closing)
+              </p>
+              <div style="padding-top:0.35rem;">
+                <button type="button" class="btn btn--primary btn--sm" data-inquire-city="Kolkata" data-inquire-type="Club Night">Inquire for Similar Event</button>
+              </div>
+            </div>
+          </article>
+
+          <div class="reveal">
+            <div class="sample-banner" role="note">
+              <span class="badge badge--accent2">Sample Content</span>
+              <span>Show dates and venue stops below are derived from reference prototypes and should be verified before publishing.</span>
+            </div>
+
+            <div class="shows-list" id="shows-list">
+@for (s of shows; track s.venue) {
+  <div class="show-row">
+    <div class="show-row__date">{{ s.dateLabel }}<small>{{ s.tag }}</small></div>
+    <div>
+      <div class="show-row__venue">{{ s.venue }}</div>
+      <div class="show-row__city">{{ s.city }}</div>
+    </div>
+    <button type="button" class="btn btn--ghost btn--sm" (click)="inquire(s)">Inquire</button>
+  </div>
+}
+</div>
+          </div>
+        </div>
+      </div>
+    </section>
